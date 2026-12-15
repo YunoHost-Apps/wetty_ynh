@@ -12,7 +12,7 @@ source /usr/share/yunohost/helpers
 ynh_script_progression "Setting up source files..."
 
 # Download, check integrity, uncompress and patch the source from manifest.toml
-mkdir $install_dir/src
+ynh_exec_as_app mkdir $install_dir/src
 ynh_setup_source --dest_dir="$install_dir/src"
 
 #=================================================
