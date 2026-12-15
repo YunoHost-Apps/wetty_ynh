@@ -12,17 +12,18 @@ source /usr/share/yunohost/helpers
 ynh_script_progression "Setting up source files..."
 
 # Download, check integrity, uncompress and patch the source from manifest.toml
-ynh_setup_source --dest_dir="$install_dir"
+mkdir $install_dir/src
+ynh_setup_source --dest_dir="$install_dir/src"
 
 #=================================================
 # APP INITIAL CONFIGURATION
 #=================================================
 ynh_script_progression "Adding $app's configuration files..."
 
-ynh_config_add --template="config.json5" --destination="$install_dir/config.json5"
+ynh_config_add --template="config.json5" --destination="$install_dir/src/config.json5"
 
-chmod 400 "$install_dir/config.json5"
-chown "$app:$app" "$install_dir/config.json5"
+chmod 400 "$install_dir/src/config.json5"
+chown "$app:$app" "$install_dir/src/config.json5"
 
 #=================================================
 # SYSTEM CONFIGURATION
@@ -45,7 +46,7 @@ ynh_config_add_logrotate
 #=================================================
 ynh_script_progression "Building dependencies... This may take several minutes for a first install."
 
-pushd "$install_dir"
+pushd "$install_dir/src"
 	# ynh_exec_as_app mise trust -a
 	ynh_exec_as_app env MISE_EXPERIMENTAL=1 mise install
 	ynh_exec_as_app env MISE_EXPERIMENTAL=1 mise run install
