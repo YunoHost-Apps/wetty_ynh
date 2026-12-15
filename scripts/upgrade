@@ -26,14 +26,14 @@ ynh_permission_url --permission="main" --auth_header=false
 ynh_script_progression "Upgrading source files..."
 
 # Download, check integrity, uncompress and patch the source from manifest.toml
-ynh_setup_source --dest_dir="$install_dir" --full_replace --keep="config.json5"
+ynh_setup_source --dest_dir="$install_dir/src" --full_replace --keep="config.json5"
 
 #=================================================
 # UPDATE A CONFIG FILE
 #=================================================
 ynh_script_progression "Updating $app's configuration files..."
 
-ynh_config_add --template="config.json5" --destination="$install_dir/config.json5"
+ynh_config_add --template="config.json5" --destination="$install_dir/src/config.json5"
 
 #=================================================
 # REAPPLY SYSTEM CONFIGURATIONS
