@@ -46,10 +46,9 @@ ynh_config_add_logrotate
 ynh_script_progression "Building dependencies... This may take several minutes for a first install."
 
 pushd "$install_dir"
-	ynh_hide_warnings corepack enable
-	ynh_hide_warnings ynh_exec_as_app corepack prepare pnpm@9 --activate
-	ynh_hide_warnings ynh_exec_as_app pnpm install --frozen-lockfile
-	ynh_hide_warnings ynh_exec_as_app pnpm run build
+	ynh_exec_as_app mise install
+	ynh_exec_as_app mise run install
+	ynh_exec_as_app mise run build
 popd
 
 chown "$app:$app" "$install_dir"
