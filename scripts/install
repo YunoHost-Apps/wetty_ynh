@@ -48,9 +48,9 @@ ynh_script_progression "Building dependencies... This may take several minutes f
 
 pushd "$install_dir/src"
 	# ynh_exec_as_app mise trust -a
-	ynh_exec_as_app env MISE_EXPERIMENTAL=1 mise install
-	ynh_exec_as_app env MISE_EXPERIMENTAL=1 mise run install
-	ynh_exec_as_app env MISE_EXPERIMENTAL=1 mise run build
+	ynh_hide_warnings ynh_exec_as_app mise install
+	ynh_hide_warnings ynh_exec_as_app mise run install
+	ynh_hide_warnings ynh_exec_as_app mise run build
 	# ynh_exec_as_app mise run //crates/server:build -v
 popd
 
