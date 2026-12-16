@@ -63,7 +63,7 @@ chown -R "$app:www-data" "$install_dir"/src/build
 ynh_script_progression "Starting $app's systemd service..."
 
 # Start a systemd service
-ynh_systemctl --service="$app" --action="start" --wait_until="Server started"
+ynh_systemctl --service="$app" --action="start" --wait_until="server started"
 
 #=================================================
 # END OF SCRIPT
