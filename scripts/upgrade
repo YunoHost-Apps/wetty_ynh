@@ -23,7 +23,14 @@ ynh_permission_url --permission="main" --auth_header=false
 #=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE
 #=================================================
+
 ynh_script_progression "Upgrading source files..."
+
+if ynh_app_upgrading_from_version_before 5.1.0~ynh1; then
+	find "$install_dir" -mindepth 1 -delete
+	mkdir -p "$install_dir/src"
+	chown "$app:$app" "$install_dir/src"
+fi
 
 # Download, check integrity, uncompress and patch the source from manifest.toml
 ynh_setup_source --dest_dir="$install_dir/src" --full_replace --keep="config.json5"
