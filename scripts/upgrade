@@ -59,7 +59,7 @@ pushd "$install_dir"
 popd
 
 chown "$app:$app" "$install_dir"
-chown -R "$app:www-data" "$install_dir"/build
+chown -R "$app:www-data" "$install_dir"/src/build
 
 #=================================================
 # START SYSTEMD SERVICE
