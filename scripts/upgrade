@@ -52,7 +52,7 @@ ynh_config_add_logrotate
 #=================================================
 ynh_script_progression "Rebuilding dependencies..."
 
-pushd "$install_dir"
+pushd "$install_dir/src"
 	ynh_hide_warnings ynh_exec_as_app mise install
 	ynh_hide_warnings ynh_exec_as_app mise run install
 	ynh_hide_warnings ynh_exec_as_app mise run build
