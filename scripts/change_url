@@ -29,7 +29,7 @@ ynh_script_progression "Editing config file..."
 domain="$new_domain"
 path_url="$new_path"
 # port is already defined in this file
-ynh_config_add --template="config.json5" --destination="$install_dir/src/config.json5"
+ynh_config_add --template="config.json5" --destination="$install_dir/config.json5"
 
 #=================================================
 # START SYSTEMD SERVICE
