@@ -21,12 +21,21 @@ ynh_script_progression "Ensuring downward compatibility..."
 ynh_permission_url --permission="main" --auth_header=false
 
 #=================================================
-# DOWNLOAD, CHECK AND UNPACK SOURCE
+# INSTALLING VIA NPM
 #=================================================
-ynh_script_progression "Upgrading source files..."
+ynh_script_progression "Installing..."
 
-# Download, check integrity, uncompress and patch the source from manifest.toml
-ynh_setup_source --dest_dir="$install_dir" --full_replace --keep="config.json5"
+if ynh_app_upgrading_from_version_before 5.1.0~ynh1; then
+	find "$install_dir" -mindepth 1 -delete
+	chown "$app:$app" "$install_dir"
+fi
+
+version=$(ynh_app_upstream_version) 
+pushd "$install_dir"
+	ynh_hide_warnings ynh_exec_as_app npm i "wetty@$version"
+popd
+
+chown "$app:$app" "$install_dir"
 
 #=================================================
 # UPDATE A CONFIG FILE
@@ -47,27 +56,14 @@ yunohost service add "$app" --description="Wetty Web Terminal service" --log="/v
 
 ynh_config_add_logrotate
 
-#=================================================
-# BUILD PNPM DEPENDENCIES
-#=================================================
-ynh_script_progression "Rebuilding dependencies..."
 
-pushd "$install_dir"
-	ynh_hide_warnings corepack enable
-	ynh_hide_warnings ynh_exec_as_app corepack prepare pnpm@9 --activate
-	ynh_hide_warnings ynh_exec_as_app pnpm install --frozen-lockfile
-	ynh_hide_warnings ynh_exec_as_app pnpm run build
-popd
-
-chown "$app:$app" "$install_dir"
-chown -R "$app:www-data" "$install_dir"/build
 
 #=================================================
 # START SYSTEMD SERVICE
 #=================================================
 ynh_script_progression "Starting $app's systemd service..."
 
-ynh_systemctl --service="$app" --action="start" --wait_until="Server started"
+ynh_systemctl --service="$app" --action="start" --wait_until="server started"
 
 #=================================================
 # END OF SCRIPT
