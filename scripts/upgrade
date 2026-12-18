@@ -21,26 +21,28 @@ ynh_script_progression "Ensuring downward compatibility..."
 ynh_permission_url --permission="main" --auth_header=false
 
 #=================================================
-# DOWNLOAD, CHECK AND UNPACK SOURCE
+# INSTALLING VIA NPM
 #=================================================
-
-ynh_script_progression "Upgrading source files..."
+ynh_script_progression "Installing..."
 
 if ynh_app_upgrading_from_version_before 5.1.0~ynh1; then
 	find "$install_dir" -mindepth 1 -delete
-	mkdir -p "$install_dir/src"
-	chown "$app:$app" "$install_dir/src"
+	chown "$app:$app" "$install_dir"
 fi
 
-# Download, check integrity, uncompress and patch the source from manifest.toml
-ynh_setup_source --dest_dir="$install_dir/src" --full_replace --keep="config.json5"
+version=$(ynh_app_upstream_version) 
+pushd "$install_dir"
+	ynh_hide_warnings ynh_exec_as_app npm i "wetty@$version"
+popd
+
+chown "$app:$app" "$install_dir"
 
 #=================================================
 # UPDATE A CONFIG FILE
 #=================================================
 ynh_script_progression "Updating $app's configuration files..."
 
-ynh_config_add --template="config.json5" --destination="$install_dir/src/config.json5"
+ynh_config_add --template="config.json5" --destination="$install_dir/config.json5"
 
 #=================================================
 # REAPPLY SYSTEM CONFIGURATIONS
@@ -54,21 +56,7 @@ yunohost service add "$app" --description="Wetty Web Terminal service" --log="/v
 
 ynh_config_add_logrotate
 
-#=================================================
-# BUILD PNPM DEPENDENCIES
-#=================================================
-ynh_script_progression "Rebuilding dependencies..."
 
-chown -R "$app:$app" "$install_dir/src"
-
-pushd "$install_dir/src"
-	ynh_hide_warnings ynh_exec_as_app mise install
-	ynh_hide_warnings ynh_exec_as_app mise run install
-	ynh_hide_warnings ynh_exec_as_app mise run build
-popd
-
-chown "$app:$app" "$install_dir"
-chown -R "$app:www-data" "$install_dir"/src/build
 
 #=================================================
 # START SYSTEMD SERVICE
