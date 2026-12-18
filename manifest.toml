@@ -61,12 +61,5 @@ ram.runtime = "50M"
     [resources.apt]
     packages = "make, build-essential, python3"
 
-	[resources.apt.extras.mise]
-	repo = "deb https://mise.jdx.dev/deb stable main"
-	key = "https://mise.jdx.dev/gpg-key.pub"
-	packages = [
-		"mise"
-	]
-
     [resources.nodejs]
     version = "26"
