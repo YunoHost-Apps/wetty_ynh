@@ -7,13 +7,14 @@
 source /usr/share/yunohost/helpers
 
 #=================================================
-# DOWNLOAD, CHECK AND UNPACK SOURCE
+# INSTALL WITH NPM
 #=================================================
-ynh_script_progression "Setting up source files..."
+ynh_script_progression "Installing via npm..."
 
-# Download, check integrity, uncompress and patch the source from manifest.toml
-ynh_exec_as_app mkdir $install_dir/src
-ynh_setup_source --dest_dir="$install_dir/src"
+version=$(ynh_app_upstream_version) 
+pushd "$install_dir"
+	ynh_hide_warnings ynh_exec_as_app npm i "wetty@$version"
+popd
 
 #=================================================
 # APP INITIAL CONFIGURATION
@@ -39,23 +40,6 @@ yunohost service add "$app" --description="Wetty Web Terminal service" --log="/v
 
 # Use logrotate to manage application logfile(s)
 ynh_config_add_logrotate
-
-
-#=================================================
-# BUILD PNPM DEPENDENCIES
-#=================================================
-ynh_script_progression "Building dependencies... This may take several minutes for a first install."
-
-pushd "$install_dir/src"
-	# ynh_exec_as_app mise trust -a
-	ynh_hide_warnings ynh_exec_as_app mise install
-	ynh_hide_warnings ynh_exec_as_app mise run install
-	ynh_hide_warnings ynh_exec_as_app mise run build
-	# ynh_exec_as_app mise run //crates/server:build -v
-popd
-
-chown "$app:$app" "$install_dir"
-chown -R "$app:www-data" "$install_dir"/src/build
 
 #=================================================
 # START SYSTEMD SERVICE
