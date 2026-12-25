@@ -7,7 +7,7 @@ name = "Wetty"
 description.en = "Terminal in browser over http/https"
 description.fr = "Un terminal dans le navigateur sur http/https"
 
-version = "5.1.0~ynh1"
+version = "5.1.1~ynh1"
 
 maintainers = ["Salamandar"]
 
@@ -44,8 +44,8 @@ ram.runtime = "50M"
 
 [resources]
     [resources.sources.main]
-    url = "https://github.com/butlerx/wetty/archive/refs/tags/v5.1.0.tar.gz"
-    sha256 = "30130c07b38c4184e6f11bd9e5c33803b9ac9f3473a1ce8873fad7972e9675b7"
+    url = "https://github.com/butlerx/wetty/archive/refs/tags/v5.1.1.tar.gz"
+    sha256 = "5c7b4fc0ac947334b210760f62c185b7b19f0c77ca11adc395a63393d446ab07"
     autoupdate.strategy = "latest_github_release"
 
     [resources.system_user]
